@@ -1,0 +1,12 @@
+B. Contraintes d'intégrité
+
+1. Effet de ON DELETE SET NULL
+Lorsqu'on supprime un professeur de la table PROFESSEUR, la colonne professeur_id dans la table ENSEIGNEMENT sera automatiquement mise à NULL pour tous les enregistrements qui référencent ce professeur. Cela permet de conserver les enseignements même si le professeur n'est plus dans l'établissement.
+
+2. Modification pour éviter les inscriptions doubles
+La table INSCRIPTION a déjà une contrainte PRIMARY KEY (etudiant_id, enseignement_id) qui garantit qu'un étudiant ne peut pas s'inscrire deux fois au même enseignement.
+
+3. Utilité des contraintes UNIQUE
+UNIQUE(code) dans COURS : Garantit qu'aucun code de cours n'est dupliqué. 
+Les codes de cours sont souvent utilisés comme identifiants humainement lisibles.
+UNIQUE(email) dans ETUDIANT et PROFESSEUR : Garantit l'unicité des adresses email, ce qui est essentiel pour l'identification et la communication.
